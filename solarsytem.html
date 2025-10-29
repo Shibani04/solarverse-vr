@@ -1,0 +1,222 @@
+<html>
+<head>
+  <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.152.2/build/three.min.js"></script>
+  <style>
+    #subtitle {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80%;
+      text-align: center;
+      font-size: 24px;
+      color: white;
+      text-shadow: 2px 2px 5px black;
+      background: rgba(0,0,0,0.3);
+      padding: 10px;
+      border-radius: 8px;
+      z-index: 999;
+    }
+    #toggleRotation {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 10px 20px;
+      font-size: 16px;
+      z-index: 999;
+    }
+    .highlight {
+      outline: 4px solid yellow;
+      outline-offset: 5px;
+    }
+  </style>
+</head>
+<body>
+<div id="subtitle"></div>
+<button id="toggleRotation">Pause / Resume Rotation</button>
+
+<a-scene background="black">
+  <!-- Player / Camera -->
+  <a-entity id="player" position="0 15 55" click-to-move>
+    <a-camera id="camera" look-controls="pointerLockEnabled: true">
+      <a-cursor fuse="false" material="color: white; shader: flat"></a-cursor>
+    </a-camera>
+  </a-entity>
+
+  <!-- Lights -->
+  <a-entity light="type: ambient; intensity: 0.4; color: #888"></a-entity>
+  <a-entity light="type: point; intensity: 5; distance: 200; color: #fff" position="0 0 0"></a-entity>
+
+  <!-- Assets -->
+  <a-assets>
+    <a-asset-item id="sunModel" src="assets/sun.glb"></a-asset-item>
+    <a-asset-item id="mercuryModel" src="assets/mercury.glb"></a-asset-item>
+    <a-asset-item id="venusModel" src="assets/venus.glb"></a-asset-item>
+    <a-asset-item id="earthModel" src="assets/earth.glb"></a-asset-item>
+    <a-asset-item id="marsModel" src="assets/mars.glb"></a-asset-item>
+    <a-asset-item id="jupiterModel" src="assets/jupiter.glb"></a-asset-item>
+    <a-asset-item id="saturnModel" src="assets/saturn.glb"></a-asset-item>
+    <a-asset-item id="uranusModel" src="assets/uranus.glb"></a-asset-item>
+    <a-asset-item id="neptuneModel" src="assets/neptune.glb"></a-asset-item>
+  </a-assets>
+
+  <!-- Sun -->
+  <a-entity id="sun" class="clickable" gltf-model="#sunModel" position="0 0 0" scale="2 2 2"
+            animation="property: rotation; to: 0 360 0; loop: true; dur: 60000; easing: linear"></a-entity>
+
+  <!-- Planets with slower rotation -->
+  <a-entity id="mercuryOrbit" data-radius="25" animation="property: rotation; to: 0 360 0; loop: true; dur: 40000; easing: linear">
+    <a-entity id="mercury" class="clickable" gltf-model="#mercuryModel" position="25 1.5 0" scale="0.01 0.01 0.01"
+              animation="property: rotation; to: 0 360 0; loop: true; dur: 10000; easing: linear"></a-entity>
+  </a-entity>
+
+  <a-entity id="venusOrbit" data-radius="35" animation="property: rotation; to: 0 360 0; loop: true; dur: 50000; easing: linear">
+    <a-entity id="venus" class="clickable" gltf-model="#venusModel" position="35 1.5 0" scale="0.01 0.01 0.01"
+              animation="property: rotation; to: 0 360 0; loop: true; dur: 12000; easing: linear"></a-entity>
+  </a-entity>
+
+  <a-entity id="earthOrbit" data-radius="45" animation="property: rotation; to: 0 360 0; loop: true; dur: 60000; easing: linear">
+    <a-entity id="earth" class="clickable" gltf-model="#earthModel" position="45 0 0" scale="0.01 0.01 0.01"
+              animation="property: rotation; to: 0 360 0; loop: true; dur: 15000; easing: linear"></a-entity>
+  </a-entity>
+
+  <a-entity id="marsOrbit" data-radius="55" animation="property: rotation; to: 0 360 0; loop: true; dur: 70000; easing: linear">
+    <a-entity id="mars" class="clickable" gltf-model="#marsModel" position="55 0 0" scale="0.01 0.01 0.01"
+              animation="property: rotation; to: 0 360 0; loop: true; dur: 17000; easing: linear"></a-entity>
+  </a-entity>
+
+  <a-entity id="jupiterOrbit" data-radius="65" animation="property: rotation; to: 0 360 0; loop: true; dur: 90000; easing: linear">
+    <a-entity id="jupiter" class="clickable" gltf-model="#jupiterModel" position="65 0 0" scale="0.01 0.01 0.01"
+              animation="property: rotation; to: 0 360 0; loop: true; dur: 20000; easing: linear"></a-entity>
+  </a-entity>
+
+  <a-entity id="saturnOrbit" data-radius="75" animation="property: rotation; to: 0 360 0; loop: true; dur: 100000; easing: linear">
+    <a-entity id="saturn" class="clickable" gltf-model="#saturnModel" position="75 0 0" scale="0.01 0.01 0.01"
+              animation="property: rotation; to: 0 360 0; loop: true; dur: 22000; easing: linear"></a-entity>
+  </a-entity>
+
+  <a-entity id="uranusOrbit" data-radius="85" animation="property: rotation; to: 0 360 0; loop: true; dur: 120000; easing: linear">
+    <a-entity id="uranus" class="clickable" gltf-model="#uranusModel" position="85 0 0" scale="0.01 0.01 0.01"
+              animation="property: rotation; to: 0 360 0; loop: true; dur: 25000; easing: linear"></a-entity>
+  </a-entity>
+
+  <a-entity id="neptuneOrbit" data-radius="95" animation="property: rotation; to: 0 360 0; loop: true; dur: 140000; easing: linear">
+    <a-entity id="neptune" class="clickable" gltf-model="#neptuneModel" position="95 0 0" scale="0.01 0.01 0.01"
+              animation="property: rotation; to: 0 360 0; loop: true; dur: 28000; easing: linear"></a-entity>
+  </a-entity>
+
+  <a-sky src="https://cdn.aframe.io/starry-sky/eso0932a.jpg"></a-sky>
+</a-scene>
+
+<script>
+  // --- Click-to-move with double click toggle ---
+  AFRAME.registerComponent('click-to-move', {
+    schema: {speed: {type: 'number', default: 0.2}},
+    init: function () {
+      this.targetPos = null;
+      this.moving = false;
+      const el = this.el;
+
+      let lastClickTime = 0;
+      el.sceneEl.addEventListener('click', evt => {
+        if (evt.target.classList.contains('clickable')) return; // planet click handled separately
+
+        const currentTime = new Date().getTime();
+        if (currentTime - lastClickTime < 300) {
+          const intersection = evt.detail.intersection;
+          if (!intersection) return;
+          if (this.moving) {
+            this.targetPos = null;
+            this.moving = false;
+          } else {
+            this.targetPos = intersection.point.clone();
+            this.moving = true;
+          }
+        }
+        lastClickTime = currentTime;
+      });
+    },
+    tick: function (time, delta) {
+      if (!this.targetPos) return;
+      const position = this.el.object3D.position;
+      const dir = new THREE.Vector3().subVectors(this.targetPos, position);
+      const distance = dir.length();
+      if (distance < 0.1) { this.targetPos = null; this.moving = false; return; }
+      dir.normalize();
+      const moveDistance = (this.data.speed * delta) / 16.67;
+      this.el.object3D.position.add(dir.multiplyScalar(Math.min(moveDistance, distance)));
+    }
+  });
+
+  // --- Planet narration and highlight ---
+  const subtitle = document.getElementById('subtitle');
+  const toggleRotationBtn = document.getElementById('toggleRotation');
+  let utterance = null, subtitleInterval = null, currentPlanet = null, rotationPaused = false;
+
+  const planetsInfo = {
+    sun: "The Sun is the star at the center of our Solar System, providing light and energy to Earth.",
+    mercury: "Mercury is the smallest planet in our Solar System and the closest to the Sun.",
+    venus: "Venus is known as the Earth's twin because of its similar size, but it is extremely hot.",
+    earth: "Earth is our home planet, the only one known to support life.",
+    mars: "Mars is the red planet, known for its iron-rich soil and possibility of water.",
+    jupiter: "Jupiter is the largest planet, a gas giant with a strong magnetic field.",
+    saturn: "Saturn is famous for its stunning rings made of ice and rock.",
+    uranus: "Uranus is an ice giant with a unique tilt that causes extreme seasons.",
+    neptune: "Neptune is a deep blue ice giant, known for its strong winds and storms."
+  };
+
+  function speakWithSubtitles(planetId) {
+    const planet = document.getElementById(planetId);
+    if (currentPlanet === planet) {
+      if (speechSynthesis.speaking) speechSynthesis.cancel();
+      clearInterval(subtitleInterval);
+      subtitle.innerText = "";
+      currentPlanet.classList.remove('highlight');
+      currentPlanet = null;
+      return;
+    }
+    if (speechSynthesis.speaking) speechSynthesis.cancel();
+    clearInterval(subtitleInterval);
+    if (currentPlanet) currentPlanet.classList.remove('highlight');
+    currentPlanet = planet;
+    currentPlanet.classList.add('highlight');
+
+    const text = planetsInfo[planetId];
+    utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = "en-US"; utterance.rate = 0.9;
+    speechSynthesis.speak(utterance);
+
+    const words = text.split(" "); let index = 0; subtitle.innerText = "";
+    subtitleInterval = setInterval(() => {
+      if (index >= words.length) { clearInterval(subtitleInterval); return; }
+      subtitle.innerText += (index === 0 ? "" : " ") + words[index]; index++;
+    }, 400);
+
+    utterance.onend = () => { clearInterval(subtitleInterval); subtitle.innerText = ""; currentPlanet.classList.remove('highlight'); currentPlanet = null; };
+  }
+
+  document.querySelectorAll('.clickable').forEach(el => {
+    el.addEventListener('click', () => speakWithSubtitles(el.id));
+  });
+
+  // Pause/Resume rotation
+  toggleRotationBtn.addEventListener('click', () => {
+    rotationPaused = !rotationPaused;
+    document.querySelectorAll('[id$="Orbit"]').forEach((orbit, idx) => {
+      const planet = orbit.children[0];
+      if (rotationPaused) {
+        orbit.removeAttribute('animation'); planet.removeAttribute('animation');
+        planet.setAttribute('animation__line', `property: position; to: ${10 + idx*10} 0 0; dur: 1000; easing: easeInOutQuad`);
+      } else {
+        const radius = parseFloat(orbit.getAttribute('data-radius'));
+        orbit.setAttribute('animation', `property: rotation; to: 0 360 0; loop: true; dur: ${40000 + idx*10000}; easing: linear`);
+        planet.setAttribute('animation', `property: rotation; to: 0 360 0; loop: true; dur: ${10000 + idx*3000}; easing: linear`);
+        planet.setAttribute('animation__back', `property: position; to: ${radius} 0 0; dur: 1000; easing: easeInOutQuad`);
+      }
+    });
+  });
+</script>
+</body>
+</html>
